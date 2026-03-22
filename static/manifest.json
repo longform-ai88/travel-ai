@@ -1,0 +1,22 @@
+{
+  "name": "AI Travel Planner",
+  "short_name": "Travel AI",
+  "description": "Finn billigste fly og hotell med AI",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#1f77b4",
+  "icons": [
+    {
+      "src": "/app/static/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/app/static/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

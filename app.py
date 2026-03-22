@@ -25,6 +25,22 @@ LANG = {
 
 st.set_page_config(page_title="AI Travel Planner", page_icon="✈️", layout="centered")
 
+st.markdown("""
+<link rel="manifest" href="/app/static/manifest.json">
+<meta name="theme-color" content="#1f77b4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Travel AI">
+<link rel="apple-touch-icon" href="/app/static/icon-192.svg">
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('/app/static/sw.js');
+  });
+}
+</script>
+""", unsafe_allow_html=True)
+
 if "uses" not in st.session_state:
     st.session_state.uses = 0
 if "paid" not in st.session_state:
