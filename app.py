@@ -26,18 +26,51 @@ LANG = {
 st.set_page_config(page_title="AI Travel Planner", page_icon="✈️", layout="centered")
 
 st.markdown("""
-<link rel="manifest" href="/app/static/manifest.json">
-<meta name="theme-color" content="#1f77b4">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Travel AI">
-<link rel="apple-touch-icon" href="/app/static/icon-192.svg">
 <script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function() {
+(function() {
+  // Manifest
+  var link = document.createElement('link');
+  link.rel = 'manifest';
+  link.href = '/app/static/manifest.json';
+  document.head.appendChild(link);
+
+  // Theme color
+  var tc = document.createElement('meta');
+  tc.name = 'theme-color';
+  tc.content = '#1f77b4';
+  document.head.appendChild(tc);
+
+  // Apple PWA
+  var aw = document.createElement('meta');
+  aw.name = 'apple-mobile-web-app-capable';
+  aw.content = 'yes';
+  document.head.appendChild(aw);
+
+  var at = document.createElement('meta');
+  at.name = 'apple-mobile-web-app-title';
+  at.content = 'Travel AI';
+  document.head.appendChild(at);
+
+  var ai = document.createElement('link');
+  ai.rel = 'apple-touch-icon';
+  ai.href = '/app/static/icon-192.svg';
+  document.head.appendChild(ai);
+
+  // Service Worker
+  if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/app/static/sw.js');
+  }
+
+  // Android install prompt
+  window.addEventListener('beforeinstallprompt', function(e) {
+    e.preventDefault();
+    var btn = document.getElementById('pwa-install-btn');
+    if (btn) {
+      btn.style.display = 'block';
+      btn.addEventListener('click', function() { e.prompt(); });
+    }
   });
-}
+})();
 </script>
 """, unsafe_allow_html=True)
 
