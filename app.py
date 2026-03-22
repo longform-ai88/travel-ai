@@ -10,6 +10,7 @@ client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 FREE_LIMIT  = 1
 STRIPE_URL  = os.getenv("STRIPE_URL", "https://buy.stripe.com/DITT_LINK_HER")
 BOOKING_AFF = os.getenv("BOOKING_AFF", "")  # Booking.com affiliate ID
+PROMO_CODE  = os.getenv("PROMO_CODE", "familie-4610")
 
 st.set_page_config(page_title="AI Travel Planner", page_icon="✈️", layout="centered")
 
@@ -31,12 +32,17 @@ with st.sidebar:
         st.success("✅ Premium medlem")
         st.caption("Ubegrenset tilgang")
     else:
+        promo_input = st.text_input("🎟️ Kampanjekode", placeholder="Skriv inn kode...")
+        if promo_input and promo_input.strip().lower() == PROMO_CODE.lower():
+            st.session_state.paid = True
+            st.success("✅ Kode godkjent!")
+            st.rerun()
         left = max(0, FREE_LIMIT - st.session_state.uses)
         if left > 0:
             st.info(f"🔍 {left} gratis søk igjen")
         else:
             st.error("❌ Gratis grense nådd")
-        st.link_button("⭐ Oppgrader – kr 49/mnd", STRIPE_URL, use_container_width=True)
+        st.link_button("⭐ Oppgrader – kr 99/mnd", STRIPE_URL, use_container_width=True)
     st.divider()
     st.caption("Partnere: Kayak, Booking.com, Momondo")
 
@@ -66,7 +72,7 @@ if go:
     if not st.session_state.paid and st.session_state.uses >= FREE_LIMIT:
         st.error("❌ Du har brukt ditt gratis søk!")
         st.markdown("### ⭐ Oppgrader for ubegrenset tilgang")
-        st.link_button("kr 49/mnd – Ubegrenset tilgang", STRIPE_URL, use_container_width=True)
+        st.link_button("kr 99/mnd – Ubegrenset tilgang", STRIPE_URL, use_container_width=True)
         st.stop()
 
     st.session_state.uses += 1
@@ -119,3 +125,6 @@ if go:
 
 st.divider()
 st.markdown("<center><small>✈️ AI Travel Planner – Drevet av OpenAI GPT-4o-mini</small></center>", unsafe_allow_html=True)
+
+st.write(f"Port: {st.query_params.get('port', 8501)}")
+st.write(f"Server: {st.query_params.get('server', '0.0.0.0')}")
