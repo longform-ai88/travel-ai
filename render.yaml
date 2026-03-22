@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: travel-ai
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m streamlit run app.py --server.port $PORT --server.address 0.0.0.0
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: STRIPE_URL
+        sync: false
+      - key: BOOKING_AFF
+        sync: false
